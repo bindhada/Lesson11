@@ -1,0 +1,32 @@
+// ─── Colors ────────────────────────────────────────────────────────────────
+$color-black:     #0a0a0a;
+$color-white:     #ffffff;
+$color-off-white: #f8f8f6;
+$color-accent:    #3d5afe;
+$color-muted:     #888888;
+$color-border:    #e0e0e0;
+$color-text:      #1a1a1a;
+$color-text-light:#666666;
+
+// ─── Typography ────────────────────────────────────────────────────────────
+$font-display:  'Playfair Display', Georgia, serif;
+$font-body:     'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+$font-mono:     'DM Mono', 'Courier New', monospace;
+
+// ─── Spacing ───────────────────────────────────────────────────────────────
+$spacing-xs:  4px;
+$spacing-sm:  8px;
+$spacing-md:  16px;
+$spacing-lg:  32px;
+$spacing-xl:  64px;
+$spacing-xxl: 120px;
+
+// ─── Layout ────────────────────────────────────────────────────────────────
+$max-width:     1200px;
+$nav-height:    72px;
+$border-radius: 2px;
+
+// ─── Transitions ───────────────────────────────────────────────────────────
+$transition-fast:   0.15s ease;
+$transition-normal: 0.3s ease;
+$transition-slow:   0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);

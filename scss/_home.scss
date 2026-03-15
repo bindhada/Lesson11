@@ -1,0 +1,189 @@
+@use 'variables' as *;
+
+// ─── Hero ────────────────────────────────────────────────────────────────────
+.hero {
+  padding-top: calc(#{$nav-height} + #{$spacing-xl});
+  padding-bottom: $spacing-xl;
+  padding-left: $spacing-xl;
+  padding-right: $spacing-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+
+  &__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: $color-accent;
+    text-transform: none;
+    margin-bottom: $spacing-md;
+    display: block;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: $spacing-xl;
+  }
+
+  &__headline {
+    font-family: $font-body;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-black;
+
+    span {
+      color: $color-accent;
+    }
+  }
+
+  &__sub {
+    font-size: 0.875rem;
+    color: $color-muted;
+    line-height: 1.8;
+    margin-top: $spacing-md;
+    max-width: 280px;
+
+    &::before {
+      content: '—';
+      display: block;
+      margin-bottom: $spacing-sm;
+      color: $color-border;
+    }
+  }
+}
+
+// ─── Masonry Gallery ─────────────────────────────────────────────────────────
+// 3 flex columns — images stack naturally top-to-bottom in each column
+.gallery {
+  padding: $spacing-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__item {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba($color-black, 0);
+      transition: background $transition-normal;
+    }
+
+    &:hover::after { background: rgba($color-black, 0.15); }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform $transition-slow;
+    }
+
+    &:hover img { transform: scale(1.04); }
+  }
+}
+
+// ─── Services / About ────────────────────────────────────────────────────────
+.about {
+  padding: $spacing-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: $spacing-xl;
+  border-top: 1px solid $color-border;
+
+  &__statement {
+    grid-column: span 1;
+    font-family: $font-body;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: $color-black;
+  }
+
+  &__services {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__service-item {
+    font-size: 0.875rem;
+    color: $color-text-light;
+    line-height: 2;
+  }
+}
+
+// ─── Awards ──────────────────────────────────────────────────────────────────
+.awards {
+  padding: $spacing-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 200px 200px 1fr 80px;
+    padding: $spacing-lg 0;
+    border-top: 1px solid $color-border;
+    align-items: start;
+    gap: $spacing-md;
+
+    &:last-child {
+      border-bottom: 1px solid $color-border;
+    }
+  }
+
+  &__org {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-black;
+  }
+
+  &__category {
+    font-size: 0.875rem;
+    color: $color-text-light;
+  }
+
+  &__project {
+    &-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $color-black;
+      margin-bottom: $spacing-xs;
+    }
+
+    &-desc {
+      font-size: 0.8rem;
+      color: $color-text-light;
+      line-height: 1.5;
+    }
+  }
+
+  &__year {
+    font-size: 0.875rem;
+    color: $color-muted;
+    text-align: right;
+    font-family: $font-mono;
+  }
+}

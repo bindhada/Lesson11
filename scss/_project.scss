@@ -1,0 +1,128 @@
+@use 'variables' as *;
+
+// ─── Project Header ──────────────────────────────────────────────────────────
+.project-header {
+  padding-top: calc(#{$nav-height} + #{$spacing-xl});
+  padding-left: $spacing-xl;
+  padding-right: $spacing-xl;
+  padding-bottom: $spacing-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: $spacing-xxl;
+  align-items: start;
+
+  &__title {
+    font-family: $font-body;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: $color-black;
+    max-width: 520px;
+  }
+
+  &__body {
+    margin-top: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__text {
+    font-size: 0.9rem;
+    color: $color-text-light;
+    line-height: 1.8;
+    max-width: 460px;
+  }
+
+  &__meta-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__meta-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid $color-border;
+    align-items: baseline;
+
+    &:first-child {
+      border-top: 1px solid $color-border;
+    }
+  }
+
+  &__meta-label {
+    font-size: 0.8rem;
+    color: $color-muted;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  &__meta-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-black;
+    letter-spacing: -0.01em;
+  }
+}
+
+// ─── Project Hero Image ───────────────────────────────────────────────────────
+.project-hero {
+  max-width: $max-width;
+  margin: 0 auto $spacing-xl;
+  padding: 0 $spacing-xl;
+
+  img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// ─── Project Body Text ────────────────────────────────────────────────────────
+.project-body {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-xl $spacing-xl;
+
+  p {
+    font-size: 0.9rem;
+    color: $color-text-light;
+    line-height: 1.9;
+    max-width: 780px;
+  }
+}
+
+// ─── Project Gallery ─────────────────────────────────────────────────────────
+.project-gallery {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-xl $spacing-xl;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  &__item {
+    overflow: hidden;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform $transition-slow;
+
+      &:hover {
+        transform: scale(1.04);
+      }
+    }
+  }
+}
